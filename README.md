@@ -76,4 +76,4 @@ Use [CITATION.cff](CITATION.cff) or GitHub's **Cite this repository** action.
 
 The paper and original reference work are published for inspection and verification with all rights reserved; publication is not a general redistribution or reuse grant. Obtain the author's permission before reuse, and retain third-party terms.
 
-By [Ariel Shemesh](https://github.com/shear559).
+By [Ariel Shemesh](https://github.com/Ariel-Shemesh).
