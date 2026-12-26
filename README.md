@@ -1,6 +1,6 @@
-![SEAL • document provenance, time anchoring and verification](.github/assets/cover.jpg)
+![SEAL — a red wax imprint on engraved paper with a network of gold threads](.github/assets/cover.jpg)
 
-# Document Provenance — Paper and Reference Implementation
+# SEAL · Document provenance
 
 <p>
   <img src=".github/assets/tech-markdown.svg" alt="Markdown" height="30" />
@@ -10,7 +10,7 @@
 
 A signature can associate a statement with a key. How can a reader establish when the statement existed, find it after the document changes format and verify it years later? Ariel Shemesh’s **SEAL** paper proposes an architecture for those three questions.
 
-[Read the paper — version 2.0, 63 pages](paper/SEAL-whitepaper-v2.0.pdf) · [Reference guide](reference/README.md)
+[Read the paper — version 2.0, 63 pages](paper/SEAL-whitepaper-v2.0.pdf) · [Reference guide](reference/README.md) · [JavaScript encoding](reference/seal_encoding.mjs) · [Solidity registry](reference/SealRegistry.sol)
 
 ## Research question
 
@@ -56,11 +56,11 @@ Run the scripts directly. The default `npm test` script is a placeholder.
 
 | Artifact | Purpose |
 | --- | --- |
-| `seal_encoding.mjs` | Normative encoding and identifiers |
-| `SealRegistry.sol` | Reference registry contract |
-| `vectors_v2.mjs` | Encoding and cryptographic conformance vectors |
-| `run_evm_tests.mjs` | In-EVM contract checks and gas output |
-| `bench.mjs`, `measure_bundle.mjs` | Local timing, batching and bundle-size measurements |
+| [seal_encoding.mjs](reference/seal_encoding.mjs) | Normative encoding and identifiers |
+| [SealRegistry.sol](reference/SealRegistry.sol) | Reference registry contract |
+| [vectors_v2.mjs](reference/vectors_v2.mjs) | Encoding and cryptographic conformance vectors |
+| [run_evm_tests.mjs](reference/run_evm_tests.mjs) | In-EVM contract checks and gas output |
+| [bench.mjs](reference/bench.mjs), [measure_bundle.mjs](reference/measure_bundle.mjs) | Local timing, batching and bundle-size measurements |
 
 Generated results depend on the runtime and configuration. Preserve those conditions when comparing measurements.
 
