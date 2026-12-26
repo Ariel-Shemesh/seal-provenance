@@ -1,6 +1,4 @@
-<p>
-  <img src=".github/assets/readme-banner.webp" alt="Document Provenance — Paper and Reference Implementation" width="100%" />
-</p>
+![SEAL • document provenance, time anchoring and verification](.github/assets/cover.jpg)
 
 # Document Provenance — Paper and Reference Implementation
 
@@ -10,15 +8,11 @@
   <img src=".github/assets/tech-nodedotjs.svg" alt="Node.js" height="30" />
 </p>
 
-A position and architecture paper on anchoring document-provenance claims, accompanied by executable reference code for its conformance and cost measurements.
+A signature can associate a statement with a key. How can a reader establish when the statement existed, find it after the document changes format and verify it years later? Ariel Shemesh’s **SEAL** paper proposes an architecture for those three questions.
 
 [Read the paper — version 2.0, 63 pages](paper/SEAL-whitepaper-v2.0.pdf) · [Reference guide](reference/README.md)
 
 ## Research question
-
-A digital signature binds a statement to a key. Establishing when that statement existed, resolving it after a file changes representation, and preserving verifiability over time require additional mechanisms and explicit trust assumptions.
-
-The paper studies three parts of that problem:
 
 | Area | Proposed mechanism |
 | --- | --- |
@@ -30,15 +24,19 @@ The paper distinguishes these proposals from established hard- and soft-binding 
 
 ## Scope and limitations
 
-This is a research artifact, not a deployed provenance service.
+The paper describes a research proposal. This repository contains local reference code and no deployed provenance service.
 
-- Attestation is not ownership, authorship or truth. A keyholder can seal content they were not entitled to use.
-- Positive resolution results and absence claims have different guarantees; the latter depend on the stated indexer-quorum assumptions.
-- Renewal requires the underlying data, not merely an old digest.
+- A keyholder can seal material they have no right to use. Attestation alone cannot establish ownership, authorship or truth.
+- Positive resolution results and absence claims have different guarantees. Absence claims depend on the stated indexer-quorum assumptions.
+- Renewal requires access to the underlying data. A digest alone is insufficient.
 - The public-chain adversarial evaluation specified in the paper has not been executed.
 - The local conformance and cost measurements do not replace that evaluation.
 
 “SEAL” is a provisional name and is unrelated to Microsoft SEAL.
+
+## Reference implementation
+
+The JavaScript modules run in Node.js. The [reference package](reference/package.json) includes ethers and Noble for the client checks, plus the Solidity compiler and EthereumJS VM for local registry tests. The [reference guide](reference/README.md) maps each script to the corresponding results in Appendices D and E. Use the bundled test keys only as development fixtures.
 
 ## Reproduce the reference checks
 
@@ -54,7 +52,7 @@ node bench.mjs
 node measure_bundle.mjs
 ```
 
-Run these scripts directly: the package's default `npm test` is not the conformance suite.
+Run the scripts directly. The default `npm test` script is a placeholder.
 
 | Artifact | Purpose |
 | --- | --- |
@@ -68,12 +66,12 @@ Generated results depend on the runtime and configuration. Preserve those condit
 
 ## Related implementation
 
-A bounded browser-side subset was implemented in the former Click PDF application. Its PDF and SEAL workflows now continue in [Sculio](https://editor-beta-ruby.vercel.app/#pdf); that subset is not the full research architecture.
+A bounded browser-side subset was implemented in the former Click PDF application. Its PDF and SEAL workflows now continue in [Sculio](https://editor-beta-ruby.vercel.app/#pdf). That browser subset covers only part of the proposed architecture.
 
 ## Citation and rights
 
 Use [CITATION.cff](CITATION.cff) or GitHub's **Cite this repository** action.
 
-The paper and original reference work are published for inspection and verification with all rights reserved; publication is not a general redistribution or reuse grant. Obtain the author's permission before reuse, and retain third-party terms.
+The paper and original reference work are published for inspection and verification with all rights reserved. Publication grants no general right to redistribute or reuse this work. Obtain the author's permission before reuse, and retain third-party terms.
 
 By [Ariel Shemesh](https://github.com/Ariel-Shemesh).
